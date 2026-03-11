@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literacy India - Empowering the Nation Through Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                
+                extend: {
+                    fontFamily: {
+                        'display': ['DM Serif Display', 'serif'],
+                        'body': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #FDF8F3;
+            --bg-dark: #F5EDE3;
+            --fg: #1A1A2E;
+            --fg-muted: #4A4A5C;
+            --primary: #0D7377;
+            --primary-light: #14A3A8;
+            --accent: #E85D04;
+            --accent-light: #F48C06;
+            --card: #FFFFFF;
+            --border: #E5DDD3;
+            --success: #2D6A4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'DM Serif Display', serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            color: var(--fg);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link:focus::after {
+            width: 100%;
+        }
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--primary);
+        }
+
+        /* Hero background */
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, #0A5A5D 50%, #064043 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(232, 93, 4, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(20, 163, 168, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Floating shapes */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -30px) rotate(90deg); }
+            50% { transform: translate(-10px, 20px) rotate(180deg); }
+            75% { transform: translate(30px, 10px) rotate(270deg); }
+        }
+
+        /* Entrance animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .animate-fade-left {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+        .animate-fade-right {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+        .animate-scale {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+        .animate-slide-down {
+            animation: slideDown 0.6s ease-out forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Problem cards */
+        .problem-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+        }
+        .problem-card:hover::before {
+            height: 100%;
+        }
+        .problem-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 30px rgba(232, 93, 4, 0.15);
+        }
+
+        /* Initiative cards */
+        .initiative-card {
+            background: linear-gradient(135deg, var(--card) 0%, var(--bg-dark) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .initiative-card::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            opacity: 0.05;
+            border-radius: 50%;
+            transition: transform 0.4s ease;
+        }
+        .initiative-card:hover::after {
+            transform: scale(2);
+        }
+        .initiative-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(13, 115, 119, 0.15);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 93, 4, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(232, 93, 4, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Progress bars */
+        .progress-bar {
+            height: 12px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.5s ease-out;
+            position: relative;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 115, 119, 0.9) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Form inputs */
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            background: var(--card);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 115, 119, 0.1);
+        }
+        .form-input::placeholder {
+            color: #9CA3AF;
+        }
+
+        /* Stats counter */
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        /* Section backgrounds */
+        .section-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #0A5A5D 100%);
+            position: relative;
+        }
+        .section-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--card);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+            transition: right 0.4s ease;
+            z-index: 1001;
+            padding: 2rem;
+        }
+        .mobile-menu.active {
+            right: 0;
+        }
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 1000;
+        }
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Importance section icons */
+        .importance-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .importance-item:hover .importance-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(232, 93, 4, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Focus styles */
+        *:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Stat card */
+        .stat-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 0 0 4px 4px;
+        }
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(253, 248, 243, 0.95); backdrop-filter: blur(10px);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <span class="font-display text-2xl" style="color: var(--fg);">Literacy India</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#problems" class="nav-link">Problems</a>
+                    <a href="#initiatives" class="nav-link">Initiatives</a>
+                    <a href="#importance" class="nav-link">Importance</a>
+                    <a href="#statistics" class="nav-link">Statistics</a>
+                    <a href="#contact" class="btn-primary">Contact Us</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--bg-dark);" aria-label="Open menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileOverlay" class="mobile-overlay"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex justify-between items-center mb-8">
+            <span class="font-display text-xl">Menu</span>
+            <button id="closeMobileMenu" class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: var(--bg-dark);" aria-label="Close menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-4">
+            <a href="#home" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">Home</a>
+            <a href="#about" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">About</a>
+            <a href="#problems" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">Problems</a>
+            <a href="#initiatives" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">Initiatives</a>
+            <a href="#importance" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">Importance</a>
+            <a href="#statistics" class="mobile-nav-link py-3 px-4 rounded-lg transition-colors hover:bg-gray-100 font-semibold">Statistics</a>
+            <a href="#contact" class="btn-primary text-center mt-4">Contact Us</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20 relative">
+        <!-- Floating shapes -->
+        <div class="floating-shape" style="width: 300px; height: 300px; background: white; top: 10%; left: -5%;"></div>
+        <div class="floating-shape" style="width: 200px; height: 200px; background: white; bottom: 20%; right: 5%; animation-delay: -5s;"></div>
+        <div class="floating-shape" style="width: 150px; height: 150px; background: var(--accent); top: 40%; right: 20%; animation-delay: -10s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <div class="animate-fade-up opacity-0" style="animation-fill-mode: forwards;">
+                        <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-6" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                            Transforming Lives Through Education
+                        </span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6 animate-fade-up opacity-0 delay-100" style="animation-fill-mode: forwards;">
+                        Literacy in India – Empowering the Nation Through Education
+                    </h1>
+                    <p class="text-lg sm:text-xl opacity-90 mb-8 leading-relaxed animate-fade-up opacity-0 delay-200" style="animation-fill-mode: forwards;">
+                        Education is the foundation of national development. When we teach one person, we transform an entire family. When we educate a generation, we shape the future of a nation. Join us in making literacy accessible to every Indian.
+                    </p>
+                    <div class="flex flex-wrap gap-4 animate-fade-up opacity-0 delay-300" style="animation-fill-mode: forwards;">
+                        <a href="#about" class="btn-primary">
+                            Learn More
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn-secondary" style="border-color: white; color: white;">
+                            Join the Mission
+                        </a>
+                    </div>
+                </div>
+                <div class="relative animate-fade-right opacity-0 delay-400" style="animation-fill-mode: forwards;">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&h=700&fit=crop" alt="Children studying together" class="w-full h-auto object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                    <!-- Stats overlay -->
+                    <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-6 shadow-xl animate-scale opacity-0 delay-500" style="animation-fill-mode: forwards;">
+                        <div class="text-sm font-semibold mb-1" style="color: var(--fg-muted);">Literacy Rate</div>
+                        <div class="stat-number text-3xl">77.7%</div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl animate-scale opacity-0 delay-600" style="animation-fill-mode: forwards;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--success), #40916C);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold" style="color: var(--fg);">287M</div>
+                                <div class="text-sm" style="color: var(--fg-muted);">Lives Impacted</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-60">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <div class="rounded-3xl overflow-hidden shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=500&fit=crop" alt="Students learning in classroom" class="w-full h-auto">
+                        </div>
+                        <div class="absolute -bottom-8 -right-8 w-48 h-48 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);">
+                            <div class="text-center text-white">
+                                <div class="text-4xl font-bold">75+</div>
+                                <div class="text-sm opacity-80">Years of Progress</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(13, 115, 119, 0.1); color: var(--primary);">
+                        Understanding Literacy
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                        About Literacy in India
+                    </h2>
+                    <p class="text-lg leading-relaxed mb-6" style="color: var(--fg-muted);">
+                        Literacy is the ability to read, write, and understand information effectively. It forms the foundation for personal development, economic growth, and social progress. In India, literacy has been a key focus since independence, with remarkable progress from just 12% in 1947 to over 77% today.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-8" style="color: var(--fg-muted);">
+                        Despite significant improvements, challenges persist in rural areas and among disadvantaged communities. Education empowers individuals to secure better employment, improve their quality of life, participate actively in democracy, and make informed decisions about health and social issues. It is the cornerstone of building an inclusive and progressive society.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232, 93, 4, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <span class="font-semibold">Better Job Opportunities</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232, 93, 4, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <span class="font-semibold">Improved Quality of Life</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232, 93, 4, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <span class="font-semibold">Democratic Participation</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232, 93, 4, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                            <span class="font-semibold">Health Awareness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="py-24" style="background: var(--bg-dark);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(232, 93, 4, 0.1); color: var(--accent);">
+                    Challenges We Face
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                    Literacy Problems in India
+                </h2>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--fg-muted);">
+                    Despite progress, millions of Indians still lack access to quality education. Understanding these challenges is the first step toward solving them.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #DC2626, #EF4444);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Poverty Barrier</h3>
+                    <p style="color: var(--fg-muted);">Economic constraints force many families to prioritize immediate survival over education. Children from poor households often work to support their families instead of attending school, perpetuating the cycle of illiteracy.</p>
+                </div>
+
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #7C3AED, #8B5CF6);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Rural Infrastructure Gap</h3>
+                    <p style="color: var(--fg-muted);">Many villages lack proper school buildings, trained teachers, and basic facilities. Students often travel long distances on foot to reach the nearest school, leading to high dropout rates in rural areas.</p>
+                </div>
+
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #DB2777, #EC4899);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Gender Inequality</h3>
+                    <p style="color: var(--fg-muted);">In many communities, girls' education is still not prioritized. Social norms, early marriages, and safety concerns prevent millions of girls from completing their education and achieving their full potential.</p>
+                </div>
+
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #EA580C, #F97316);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Child Labor</h3>
+                    <p style="color: var(--fg-muted);">Despite laws against child labor, millions of children work in hazardous conditions. Economic pressures and lack of awareness keep children out of classrooms and in workplaces, robbing them of their childhood.</p>
+                </div>
+
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #0891B2, #06B6D4);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Lack of Awareness</h3>
+                    <p style="color: var(--fg-muted);">Many parents, especially in remote areas, don't understand the long-term value of education. Without seeing examples of educated success, they may not prioritize schooling for their children.</p>
+                </div>
+
+                <div class="problem-card reveal">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #059669, #10B981);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl mb-3" style="color: var(--fg);">Quality of Education</h3>
+                    <p style="color: var(--fg-muted);">Even where schools exist, the quality of education often falls short. Outdated curricula, shortage of trained teachers, and lack of learning materials result in students completing school without functional literacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance Section -->
+    <section id="importance" class="section-primary py-24 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);">
+                    Why It Matters
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6">
+                    Importance of Education
+                </h2>
+                <p class="text-lg max-w-3xl mx-auto opacity-90">
+                    Education is the most powerful weapon for changing the world. It unlocks human potential and drives national progress.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div class="importance-item text-center reveal">
+                    <div class="importance-icon mx-auto" style="background: rgba(255,255,255,0.1);">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg mb-2">Reduces Poverty</h3>
+                    <p class="text-sm opacity-80">Education opens doors to better employment, breaking the cycle of generational poverty.</p>
+                </div>
+
+                <div class="importance-item text-center reveal">
+                    <div class="importance-icon mx-auto" style="background: rgba(255,255,255,0.1);">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg mb-2">Strengthens Democracy</h3>
+                    <p class="text-sm opacity-80">Educated citizens make informed decisions and actively participate in democratic processes.</p>
+                </div>
+
+                <div class="importance-item text-center reveal">
+                    <div class="importance-icon mx-auto" style="background: rgba(255,255,255,0.1);">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg mb-2">Health Awareness</h3>
+                    <p class="text-sm opacity-80">Literacy improves understanding of health, hygiene, and disease prevention.</p>
+                </div>
+
+                <div class="importance-item text-center reveal">
+                    <div class="importance-icon mx-auto" style="background: rgba(255,255,255,0.1);">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg mb-2">Skills & Innovation</h3>
+                    <p class="text-sm opacity-80">Education develops critical thinking and drives innovation across all sectors.</p>
+                </div>
+
+                <div class="importance-item text-center reveal">
+                    <div class="importance-icon mx-auto" style="background: rgba(255,255,255,0.1);">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-lg mb-2">Women Empowerment</h3>
+                    <p class="text-sm opacity-80">Educated women uplift families and communities, promoting gender equality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Initiatives Section -->
+    <section id="initiatives" class="py-24" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(13, 115, 119, 0.1); color: var(--primary);">
+                    Government Action
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                    Government Initiatives
+                </h2>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--fg-muted);">
+                    The Government of India has launched several transformative programs to improve literacy and ensure education for all citizens.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="initiative-card reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--primary), var(--primary-light));">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl mb-2" style="color: var(--fg);">Sarva Shiksha Abhiyan</h3>
+                            <p style="color: var(--fg-muted);">Launched in 2001, this flagship program aims to universalize elementary education. It has helped enroll millions of children in schools, build infrastructure, and provide free textbooks and mid-day meals to students across India.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="initiative-card reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #EC4899, #F472B6);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl mb-2" style="color: var(--fg);">Beti Bachao Beti Padhao</h3>
+                            <p style="color: var(--fg-muted);">This initiative addresses the declining child sex ratio and promotes girls' education. It aims to eliminate gender-based discrimination, ensure survival and protection of the girl child, and encourage families to educate their daughters.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="initiative-card reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent-light));">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl mb-2" style="color: var(--fg);">Right to Education Act (RTE)</h3>
+                            <p style="color: var(--fg-muted);">Enacted in 2009, the RTE Act makes education a fundamental right for children aged 6-14. It mandates free and compulsory education, reserves seats for disadvantaged groups, and sets quality standards for schools.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="initiative-card reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #3B82F6, #60A5FA);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl mb-2" style="color: var(--fg);">Digital India Initiative</h3>
+                            <p style="color: var(--fg-muted);">This program promotes digital literacy and e-learning across the country. It aims to connect rural areas with high-speed internet, provide digital education resources, and prepare students for the technology-driven future.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="py-24" style="background: var(--bg-dark);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(232, 93, 4, 0.1); color: var(--accent);">
+                    Data & Insights
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                    Literacy Statistics in India
+                </h2>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--fg-muted);">
+                    Understanding the numbers helps us identify gaps and measure progress toward universal literacy.
+                </p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="stat-card reveal">
+                    <div class="stat-number counter" data-target="77.7">0</div>
+                    <div class="text-lg font-semibold mt-2" style="color: var(--fg);">Overall Literacy Rate</div>
+                    <div class="text-sm mt-1" style="color: var(--fg-muted);">Percentage of literate Indians</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number counter" data-target="84.7">0</div>
+                    <div class="text-lg font-semibold mt-2" style="color: var(--fg);">Male Literacy</div>
+                    <div class="text-sm mt-1" style="color: var(--fg-muted);">Men who can read and write</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number counter" data-target="70.3">0</div>
+                    <div class="text-lg font-semibold mt-2" style="color: var(--fg);">Female Literacy</div>
+                    <div class="text-sm mt-1" style="color: var(--fg-muted);">Women who can read and write</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-number counter" data-target="313">0</div>
+                    <div class="text-lg font-semibold mt-2" style="color: var(--fg);">Million Students</div>
+                    <div class="text-sm mt-1" style="color: var(--fg-muted);">Enrolled in schools</div>
+                </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="card p-8 reveal">
+                <h3 class="font-display text-2xl mb-8" style="color: var(--fg);">Regional Literacy Comparison</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold" style="color: var(--fg);">Urban Areas</span>
+                            <span class="font-bold" style="color: var(--primary);">87%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, var(--primary), var(--primary-light));" data-width="87"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold" style="color: var(--fg);">Rural Areas</span>
+                            <span class="font-bold" style="color: var(--accent);">73%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-light));" data-width="73"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold" style="color: var(--fg);">Kerala (Highest)</span>
+                            <span class="font-bold" style="color: var(--success);">96%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #059669, #10B981);" data-width="96"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-semibold" style="color: var(--fg);">Bihar (Lowest)</span>
+                            <span class="font-bold" style="color: #DC2626;">62%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #DC2626, #EF4444);" data-width="62"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24" style="background: var(--bg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(13, 115, 119, 0.1); color: var(--primary);">
+                    Visual Stories
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                    Education in Action
+                </h2>
+                <p class="text-lg max-w-3xl mx-auto" style="color: var(--fg-muted);">
+                    Capturing moments of learning, teaching, and transformation across India.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="gallery-item col-span-2 row-span-2 h-80 md:h-auto reveal">
+                    <img src="https://images.unsplash.com/photo-1594312915251-48db9280c8f1?w=600&h=600&fit=crop" alt="Students in classroom">
+                    <div class="gallery-overlay">
+                        <span class="text-white font-semibold">Rural Classroom Learning</span>
+                    </div>
+                </div>
+                <div class="gallery-item h-40 reveal">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=300&h=200&fit=crop" alt="Teacher teaching">
+                    <div class="gallery-overlay">
+                        <span class="text-white font-semibold text-sm">Dedicated Teachers</span>
+                    </div>
+                </div>
+                <div class="gallery-item h-40 reveal">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=300&h=200&fit=crop" alt="Students studying">
+                    <div class="gallery-overlay">
+                        <span class="text-white font-semibold text-sm">Focus & Determination</span>
+                    </div>
+                </div>
+                <div class="gallery-item h-40 reveal">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=300&h=200&fit=crop" alt="Library books">
+                    <div class="gallery-overlay">
+                        <span class="text-white font-semibold text-sm">World of Knowledge</span>
+                    </div>
+                </div>
+                <div class="gallery-item h-40 reveal">
+                    <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69799?w=300&h=200&fit=crop" alt="Children reading">
+                    <div class="gallery-overlay">
+                        <span class="text-white font-semibold text-sm">Joy of Reading</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24" style="background: var(--bg-dark);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="inline-block px-4 py-2 rounded-full text-sm font-bold mb-4" style="background: rgba(13, 115, 119, 0.1); color: var(--primary);">
+                        Get Involved
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl mb-6" style="color: var(--fg);">
+                        Join the Mission
+                    </h2>
+                    <p class="text-lg mb-8" style="color: var(--fg-muted);">
+                        Whether you want to volunteer, donate, or simply learn more about our initiatives, we'd love to hear from you. Together, we can make education accessible to every child in India.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--primary);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold" style="color: var(--fg);">Address</div>
+                                <div style="color: var(--fg-muted);">123 Education Lane, New Delhi, India 110001</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--accent);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold" style="color: var(--fg);">Email</div>
+                                <div style="color: var(--fg-muted);">info@literacyindia.org</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: var(--success);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold" style="color: var(--fg);">Phone</div>
+                                <div style="color: var(--fg-muted);">+91 1800-123-4567</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <form id="contactForm" class="card p-8">
+                        <div class="mb-6">
+                            <label for="name" class="block font-semibold mb-2" style="color: var(--fg);">Your Name</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+                            <span class="error-message text-sm mt-1 hidden" style="color: #DC2626;"></span>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block font-semibold mb-2" style="color: var(--fg);">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+                            <span class="error-message text-sm mt-1 hidden" style="color: #DC2626;"></span>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block font-semibold mb-2" style="color: var(--fg);">Your Message</label>
+                            <textarea id="message" name="message" rows="5" class="form-input resize-none" placeholder="How would you like to contribute?" required></textarea>
+                            <span class="error-message text-sm mt-1 hidden" style="color: #DC2626;"></span>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full justify-center">
+                            Send Message
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                        
+                        <div id="formSuccess" class="hidden mt-4 p-4 rounded-lg text-center font-semibold" style="background: rgba(5, 150, 105, 0.1); color: var(--success);">
+                            Thank you! Your message has been sent successfully.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16" style="background: var(--fg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display text-2xl text-white">Literacy India</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Empowering millions through education. Together, we're building a literate, educated, and progressive India.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-800 hover:bg-gray-700 transition-colors" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-800 hover:bg-gray-700 transition-colors" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-800 hover:bg-gray-700 transition-colors" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center bg-gray-800 hover:bg-gray-700 transition-colors" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-display text-lg text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#problems" class="text-gray-400 hover:text-white transition-colors">Challenges</a></li>
+                        <li><a href="#initiatives" class="text-gray-400 hover:text-white transition-colors">Initiatives</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display text-lg text-white mb-4">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Research Reports</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Volunteer Program</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Donate</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Partnerships</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">News & Updates</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 Literacy India Awareness Project. All rights reserved.
+                </p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables first
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const header = document.getElementById('header');
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        // Mobile menu toggle
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenuFn() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFn);
+        mobileOverlay.addEventListener('click', closeMobileMenuFn);
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenuFn);
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+                    
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = target * easeOut;
+                        
+                        if (target % 1 !== 0) {
+                            counter.textContent = current.toFixed(1) + '%';
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+                    
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Progress bar animation
+        const progressBars = document.querySelectorAll('.progress-fill');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.getAttribute('data-width');
+                    setTimeout(() => {
+                        bar.style.width = width + '%';
+                    }, 200);
+                    progressObserver.unobserve(bar);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        progressBars.forEach(bar => progressObserver.observe(bar));
+
+        // Form validation
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.add('hidden');
+                el.textContent = '';
+            });
+            
+            // Name validation
+            if (name.value.trim().length < 2) {
+                showError(name, 'Please enter a valid name (at least 2 characters)');
+                isValid = false;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                showError(email, 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Message validation
+            if (message.value.trim().length < 10) {
+                showError(message, 'Please enter a message (at least 10 characters)');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                formSuccess.classList.remove('hidden');
+                contactForm.reset();
+                
+                // Hide success after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                }, 5000);
+            }
+        });
+
+        function showError(input, message) {
+            const errorSpan = input.parentElement.querySelector('.error-message');
+            errorSpan.textContent = message;
+            errorSpan.classList.remove('hidden');
+            input.style.borderColor = '#DC2626';
+            
+            setTimeout(() => {
+                input.style.borderColor = '';
+            }, 3000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on hero section (respects reduced motion)
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (!prefersReducedMotion) {
+            const heroSection = document.querySelector('.hero-bg');
+            const floatingShapes = document.querySelectorAll('.floating-shape');
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.pageYOffset;
+                const heroHeight = heroSection.offsetHeight;
+                
+                if (scrollY < heroHeight) {
+                    floatingShapes.forEach((shape, index) => {
+                        const speed = (index + 1) * 0.05;
+                        shape.style.transform = `translateY(${scrollY * speed}px)`;
+                    });
+                }
+            });
+        }
+
+        // Add keyboard navigation for mobile menu
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMobileMenuFn();
+            }
+        });
+    </script>
+</body>
+</html>
